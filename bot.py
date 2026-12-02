@@ -22,13 +22,13 @@ message_cache: OrderedDict[tuple[str, int, int], tuple[str, str]] = OrderedDict(
 business_owners: dict[str, int] = {}
 
 def get_sender_label(msg: Message) -> str:
-user = msg.from_user
-if not user:
-return "Неизвестный отправитель"
-if user.username:
-return f"@{user.username}"
-full_name = f"{user.first_name or ''} {user.last_name or ''}".strip()
-if full_name:
+       user = msg.from_user
+       if not user:
+       return "Неизвестный отправитель"
+       if user.username:
+       return f"@{user.username}"
+       full_name = f"{user.first_name or ''} {user.last_name or ''}".strip()
+       if full_name:
 return f"{full_name} (ID: {user.id})"
 return f"ID: {user.id}"
 
