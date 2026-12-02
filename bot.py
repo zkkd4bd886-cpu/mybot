@@ -29,8 +29,8 @@ def get_sender_label(msg: Message) -> str:
        return f"@{user.username}"
        full_name = f"{user.first_name or ''} {user.last_name or ''}".strip()
        if full_name:
-return f"{full_name} (ID: {user.id})"
-return f"ID: {user.id}"
+       return f"{full_name} (ID: {user.id})"
+       return f"ID: {user.id}"
 
 def extract_content(msg: Message) -> str:
 if msg.text:
