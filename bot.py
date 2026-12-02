@@ -6,7 +6,7 @@ from aiogram import Bot, Dispatcher
 from aiogram.filters import CommandStart
 from aiogram.types import (
     BusinessConnection,
-    BusinessMessageDeleted,
+    BusinessMessagesDeleted,
     InlineKeyboardButton,
     InlineKeyboardMarkup,
     Message,
@@ -136,7 +136,7 @@ async def on_edited_business_message(message: Message):
 
 
 @dp.deleted_business_messages()
-async def on_deleted_business_messages(event: BusinessMessageDeleted):
+async def on_deleted_business_messages(event: BusinessMessagesDeleted):
     owner_id = business_owners.get(event.business_connection_id)
     if not owner_id:
         return
